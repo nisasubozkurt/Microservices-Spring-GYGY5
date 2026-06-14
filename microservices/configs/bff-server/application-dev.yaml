@@ -1,0 +1,41 @@
+server:
+    port: 8085
+
+spring:
+    security:
+        oauth2:
+            client:
+                registration:
+                    keycloak:
+                        client-id: bff-client
+                        client-secret: bff-client-secret
+                        scope: openid, profile, email
+                provider:
+                    keycloak:
+                        issuer-uri: http://localhost:8180/realms/turkcell
+    cloud:
+        gateway:
+            server:
+                webmvc:
+                    default-filters:
+                        - TokenRelay=
+                    routes:
+                        - id: user-service
+                          uri: lb://user-service
+                          predicates:
+                              - Path=/api/users/**
+                          filters:
+                              - StripPrefix=1
+                        - id: product-service
+                          uri: lb://product-service
+                          predicates:
+                              - Path=/api/products/**
+                          filters:
+                              - StripPrefix=1
+
+eureka:
+    client:
+        service-url:
+            defaultZone: http://localhost:8761/eureka/
+        fetch-registry: true
+        register-with-eureka: true

@@ -7,7 +7,7 @@ spring:
         config:
             server:
                 native:
-                    search-locations: file:../configs,file:../configs/{application}
+                    search-locations: file:configs,file:configs/{application},file:../configs,file:../configs/{application}
 
 server:
     port: 8888

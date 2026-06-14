@@ -8,6 +8,19 @@ spring:
                           uri: lb://user-service
                           predicates:
                               - Path=/api/users/**
+                          filters:
+                              - StripPrefix=1
+                        - id: product-service
+                          uri: lb://product-service
+                          predicates:
+                              - Path=/api/products/**
+                          filters:
+                              - StripPrefix=1
+    security:
+        oauth2:
+            resourceserver:
+                jwt:
+                    issuer-uri: http://localhost:8180/realms/turkcell
 
 server:
     port: 8070
